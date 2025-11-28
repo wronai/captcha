@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>BielikCAPTCHA – Demo</title>
+<style>
+    body { font-family: Arial, sans-serif; background: #f7f7f7; padding: 30px; }
+    .captcha-box {
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 20px;
+        width: 360px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .captcha-image {
+        width: 100%;
+        border-radius: 5px;
+        margin-bottom: 15px;
+    }
+    .captcha-question { margin-bottom: 10px; font-weight: bold; }
+    .captcha-options button {
+        padding: 10px 20px;
+        margin-right: 10px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        background: #e0e0e0;
+    }
+    .captcha-options button:hover { background: #d0d0d0; }
+    .success, .error {
+        margin-top: 15px;
+        padding: 10px;
+        border-radius: 5px;
+        display: none;
+    }
+    .success { background: #d6f5d6; color: #1b7e1b; }
+    .error { background: #fbdada; color: #a30000; }
+</style>
+</head>
+
+<body>
+
+<div class="captcha-box">
+    <img class="captcha-image" src="foto.png"
+         alt="Zdjęcie z projektu Obywatel Bielik">
+
+    <div class="captcha-question">
+        Czy na zdjęciu znajduje się człowiek?
+    </div>
+
+    <div class="captcha-options">
+        <button onclick="checkAnswer('tak')">TAK</button>
+        <button onclick="checkAnswer('nie')">NIE</button>
+    </div>
+
+    <div id="result-success" class="success">✔ Poprawna odpowiedź. Jesteś człowiekiem!</div>
+    <div id="result-error" class="error">✖ Niepoprawna odpowiedź. Spróbuj ponownie.</div>
+</div>
+
+<script>
+    // W realnym wdrożeniu ta wartość pochodzi z API Bielika (prawidłowa etykieta)
+    const correctAnswer = "tak"; // np. API zwraca: { correct: "tak" }
+
+    function checkAnswer(answer) {
+        if (answer === correctAnswer) {
+            document.getElementById("result-success").style.display = "block";
+            document.getElementById("result-error").style.display = "none";
+            // W realnym systemie tutaj odblokowujesz formularz
+        } else {
+            document.getElementById("result-success").style.display = "none";
+            document.getElementById("result-error").style.display = "block";
+        }
+    }
+</script>
+
+</body>
+</html>
